@@ -1,0 +1,20 @@
+// โหลดข้อมูลเมนูจากไฟล์ menu.json แล้วสร้างการ์ดทีละใบ
+const menuBox = document.querySelector("#menu-all");
+
+async function loadMenu() {
+  const response = await fetch("menu.json");
+  const menu = await response.json();
+
+  for (const item of menu) {
+    const card = document.createElement("article");
+    card.className = "bg-white border border-brand-200 p-3 text-center";
+    card.innerHTML = `
+      <img src="images/${item.img}" alt="${item.name}" class="w-full aspect-square object-cover">
+      <h3 class="font-bold mt-2">${item.name}</h3>
+      <p class="text-brand-700">${item.price} บาท</p>
+    `;
+    menuBox.append(card);
+  }
+}
+
+loadMenu();
