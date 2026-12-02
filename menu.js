@@ -12,6 +12,7 @@ async function loadMenu() {
       <img src="images/${item.img}" alt="${item.name}" class="w-full aspect-square object-cover">
       <h3 class="font-bold mt-2">${item.name}</h3>
       <p class="text-brand-700">${item.price} บาท</p>
+      <button type="button" class="add-btn mt-3 w-full bg-brand-600 text-white py-2 hover:bg-brand-700 cursor-pointer" data-name="${item.name}" data-price="${item.price}">เพิ่มลงตะกร้า</button>
     `;
     menuBox.append(card);
   }

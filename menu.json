@@ -6,5 +6,6 @@
   { "name": "ข้าวมันไก่", "price": 55, "img": "khaoman.png" },
   { "name": "ข้าวผัดรวมมิตร", "price": 60, "img": "friedrice.png" },
   { "name": "ส้มตำไทย", "price": 45, "img": "somtam.png" },
+  { "name": "ข้าวไข่เจียวหมูสับ", "price": 45, "img": "friedrice.png" },
   { "name": "ชาไทยเย็น", "price": 35, "img": "thaitea.png" }
 ]
