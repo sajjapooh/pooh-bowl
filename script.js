@@ -30,31 +30,33 @@ function updateCart() {
   }
 }
 
+// ฟังก์ชันเพิ่มเมนูลงตะกร้า (menu.js เรียกใช้ด้วย)
+function addToCart(name, price) {
+  const li = document.createElement("li");
+  li.className = "flex justify-between items-center border border-brand-100 px-3 py-2";
+  li.textContent = `${name} ${price} บาท`;
+
+  const removeBtn = document.createElement("button");
+  removeBtn.type = "button";
+  removeBtn.textContent = "ลบ";
+  removeBtn.className = "text-red-600 hover:underline cursor-pointer";
+  removeBtn.addEventListener("click", function () {
+    li.remove();
+    count = count - 1;
+    total = total - price;
+    updateCart();
+  });
+
+  li.append(removeBtn);
+  cartList.append(li);
+  count = count + 1;
+  total = total + price;
+  updateCart();
+}
+
 const addButtons = document.querySelectorAll(".add-btn");
 for (const btn of addButtons) {
   btn.addEventListener("click", function () {
-    const name = btn.dataset.name;
-    const price = Number(btn.dataset.price);
-
-    const li = document.createElement("li");
-    li.className = "flex justify-between items-center border border-brand-100 px-3 py-2";
-    li.textContent = `${name} ${price} บาท`;
-
-    const removeBtn = document.createElement("button");
-    removeBtn.type = "button";
-    removeBtn.textContent = "ลบ";
-    removeBtn.className = "text-red-600 hover:underline cursor-pointer";
-    removeBtn.addEventListener("click", function () {
-      li.remove();
-      count = count - 1;
-      total = total - price;
-      updateCart();
-    });
-
-    li.append(removeBtn);
-    cartList.append(li);
-    count = count + 1;
-    total = total + price;
-    updateCart();
+    addToCart(btn.dataset.name, Number(btn.dataset.price));
   });
 }
